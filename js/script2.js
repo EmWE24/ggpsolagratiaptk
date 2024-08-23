@@ -1,7 +1,3 @@
-function setUmur() {
-  alert("wahduwa");
-}
-
 const cboValue = document.querySelector(".value");
 const cbo = document.querySelector(".cbo");
 cbo.onclick = () => {

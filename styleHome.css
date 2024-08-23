@@ -132,8 +132,12 @@ body {
 }
 
 #Menu {
-  display: none;
   cursor: pointer;
+  color: var(--dark);
+}
+
+#Menu {
+  display: none;
 }
 
 #Menu:hover {
@@ -173,6 +177,11 @@ body {
   background-color: #000000;
 }
 
+.extra-navbar {
+  display: flex;
+  gap: 1.5rem;
+}
+
 .navbar.transparent #Menu {
   color: var(--light);
   transition: 0.3s linear;
@@ -210,7 +219,7 @@ body {
 
 #vidBackground {
   position: absolute;
-  height: 120%;
+  height: 130%;
   mix-blend-mode: lighten;
   opacity: 0.5;
   animation: fadeIn 5s;
@@ -266,6 +275,7 @@ body {
 .showing {
   opacity: 1;
 }
+
 /* Home end */
 
 /* About start */
@@ -319,21 +329,26 @@ body {
   color: var(--secondary);
 }
 
+#about h1,
+#about h1 span {
+  cursor: pointer;
+}
+
 #about p {
   text-align: center;
   margin-top: 2rem;
+  width: 80%;
   color: var(--light);
+  cursor: pointer;
 }
 
 #about .sosmed {
   display: flex;
   margin-top: 2rem;
   height: 4rem;
-  width: 16rem;
   gap: 2rem;
 }
 
-#youtube-about,
 #instagram-about,
 #music-about {
   color: var(--light);
@@ -343,11 +358,9 @@ body {
   transition: ease-in-out 0.2s;
 }
 
-#youtube-about:hover,
 #instagram-about:hover,
 #music-about:hover {
   color: var(--secondary);
-  padding: 0.7rem;
   transition: ease-in-out 0.2s;
 }
 
@@ -396,8 +409,8 @@ body {
   justify-content: center;
   align-items: center;
   width: 100%;
-  height: 30%;
-  gap: 1%;
+  height: 25%;
+  gap: 3rem;
   margin: 4rem 0 1.5rem 0;
 }
 
@@ -419,10 +432,19 @@ body {
   .photoProfileGembala {
   display: flex;
   justify-content: center;
-  width: 40%;
+  width: 35%;
   height: 100%;
   border-radius: 100%;
   overflow: hidden;
+}
+
+#profile
+  .profile-container
+  .profileBoxGembala-container
+  .profileBoxGembala
+  .photoProfileGembala
+  img {
+  height: 100%;
 }
 
 #profile
@@ -433,18 +455,8 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  width: 60%;
+  width: 65%;
   height: fit-content;
-}
-
-#profile
-  .profile-container
-  .profileBoxGembala-container
-  .profileBoxGembala
-  .contentProfileGembala
-  p {
-  padding-top: 1rem;
-  text-align: justify;
 }
 
 #profile
@@ -527,7 +539,7 @@ body {
   width: 100%;
   height: 60%;
   padding-top: 2rem;
-  gap: 0 1rem;
+  gap: 0 2.5rem;
   flex-wrap: wrap;
   overflow-y: scroll;
   scrollbar-width: none;
@@ -538,7 +550,7 @@ body {
   display: flex;
   flex-direction: column;
   border-radius: 2rem;
-  width: 19%;
+  width: 17%;
   height: 48%;
 }
 
@@ -554,6 +566,7 @@ body {
 
 #profile .profile-container .profileBoxPengurus .photoProfilePengurus img {
   position: absolute;
+  height: 110%;
 }
 
 #profile .profile-container .profileBoxPengurus .contentProfilePengurus {
@@ -566,6 +579,14 @@ body {
   background-color: #ffe867;
   overflow-wrap: break-word;
   padding: 0.5rem 1rem 0.5rem 1rem;
+}
+
+#profile .profile-container .profileBoxPengurus .contentProfilePengurus p,
+#profile .profile-container .profileBoxPengurus .contentProfilePengurus h3 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 50%;
 }
 /* Profile Pengurus end */
 /* Profile end */
@@ -634,6 +655,109 @@ body {
   background-color: var(--secondary);
   border: 2px solid var(--secondary);
   transition: linear 0.2s;
+}
+
+.renungan-detail,
+.about-detail {
+  padding: 8rem 7% 3rem 7%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.renungan-detail .head,
+.about-detail .head {
+  width: 100%;
+  padding: 1rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-bottom: 1px solid var(--light2);
+}
+
+.renungan-detail .body,
+.about-detail .body {
+  width: 100%;
+  padding: 3rem 0 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.renungan-detail .body {
+  text-align: center;
+}
+
+/* about start */
+.about-detail .body .top {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.renungan-detail .body .top {
+  margin-bottom: 2rem;
+}
+
+.about-detail .body .top .img {
+  width: 20%;
+}
+
+.about-detail .body .top .img img {
+  width: 100%;
+  opacity: 80%;
+}
+
+.about-detail .body .top .center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 3rem;
+  width: 60%;
+}
+
+.about-detail .body .top h2 {
+  margin-bottom: 0.5rem;
+}
+
+.renungan-detail .body .top h2 {
+  margin-bottom: 1rem;
+}
+
+.about-detail .body .top .visi,
+.about-detail .body .top .misi,
+.about-detail .body .top .motto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 3rem;
+}
+
+.about-detail .body .top .motto {
+  text-align: center;
+}
+
+.about-detail .body .bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.about-detail .body .bottom h2 {
+  text-align: center;
+  width: 70%;
+  margin-bottom: 2rem;
+}
+
+.about-detail .body .bottom p,
+.renungan-detail .body .bottom p {
+  width: 100%;
+  text-align: justify;
+  text-indent: 30px;
+  margin-bottom: 1.5rem;
 }
 /* Renungan end */
 
@@ -705,6 +829,8 @@ body {
   padding: 0.5rem;
   margin-bottom: 1.5rem;
   border: 1px solid var(--light);
+  overflow: scroll;
+  scrollbar-width: none;
 }
 
 #poster-border img {
@@ -770,10 +896,10 @@ body {
 
 #jadwal .jadwal-container .jadwal-seluruh {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   margin-top: 5%;
   width: 100%;
-  height: 45%;
+  height: 40%;
   gap: 1rem;
   overflow-y: scroll;
   flex-wrap: wrap;
@@ -785,7 +911,7 @@ body {
   align-items: center;
   background-color: var(--light);
   width: 32%;
-  height: 32%;
+  height: 36%;
   padding: 1rem;
   border-radius: 0.5rem;
 }
@@ -793,11 +919,12 @@ body {
 #jadwal .jadwal-container .jadwal-seluruh .poster {
   width: 100%;
   height: 100%;
+  overflow: scroll;
+  scrollbar-width: none;
 }
 
 #jadwal .jadwal-container .jadwal-seluruh .poster img {
   width: 100%;
-  height: 100%;
 }
 
 #jadwal .jadwal-container .jadwal-seluruh .informasi {
@@ -1095,6 +1222,11 @@ body {
     width: 80%;
   }
 
+  /* Home query */
+  #vidText {
+    width: 110%;
+  }
+
   /* About query */
   #about {
     height: 100vh;
@@ -1107,11 +1239,50 @@ body {
 
   #profile .profile-container .profileBoxGembala-container {
     flex-direction: column;
-    height: 35%;
+    height: 30%;
+    gap: 1.5rem;
   }
 
   #profile .profile-container .profileBoxGembala-container .profileBoxGembala {
-    width: 95%;
+    width: 90%;
+  }
+
+  #profile
+    .profile-container
+    .profileBoxGembala-container
+    .profileBoxGembala
+    .photoProfileGembala {
+    width: 35%;
+  }
+
+  #profile
+    .profile-container
+    .profileBoxGembala-container
+    .profileBoxGembala
+    .contentProfileGembala {
+    width: 65%;
+  }
+
+  #profile .sosmed p {
+    font-size: 8px;
+  }
+
+  #profile
+    .profile-container
+    .profileBoxGembala-container
+    .profileBoxGembala
+    .contentProfileGembala
+    h2 {
+    font-size: 13px;
+  }
+
+  #profile
+    .profile-container
+    .profileBoxGembala-container
+    .profileBoxGembala
+    .contentProfileGembala
+    h3 {
+    font-size: 9px;
   }
 
   #profile .profile-container .profileBoxPengurus-container {
@@ -1119,15 +1290,35 @@ body {
     border-top: none;
     margin-bottom: 0;
     padding-top: 0;
-    gap: 1rem;
+    gap: 1.5rem;
   }
 
   #profile
     .profile-container
     .profileBoxPengurus-container
     .profileBoxPengurus {
-    width: 30%;
+    width: 27%;
     height: 49%;
+  }
+
+  #profile
+    .profile-container
+    .profileBoxPengurus-container
+    .profileBoxPengurus
+    img {
+    width: auto;
+    height: 100%;
+  }
+
+  #profile .profile-container .profileBoxPengurus .contentProfilePengurus {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  #profile .profile-container .profileBoxPengurus .contentProfilePengurus p,
+  #profile .profile-container .profileBoxPengurus .contentProfilePengurus h3 {
+    font-size: 11px;
   }
 
   /* Renungan query */
@@ -1205,17 +1396,22 @@ body {
     flex-direction: column;
     gap: 1rem;
     width: 48%;
-    height: auto;
+    height: 30%;
   }
 
   #jadwal .jadwal-container .jadwal-seluruh .informasi {
     gap: 0.5rem;
     padding-left: 0;
+    height: 50%;
   }
 
   #jadwal .jadwal-container .jadwal-seluruh .informasi .waktu {
     flex-direction: row;
     gap: 2rem;
+  }
+
+  #jadwal .jadwal-container .jadwal-seluruh .informasi .waktu p {
+    font-size: 10px;
   }
 
   #jadwal .jadwal-container .jadwal-seluruh .informasi .waktu p span {

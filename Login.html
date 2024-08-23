@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login Admin</title>
+
+    <link rel="stylesheet" href="styleLogin.css" />
+  </head>
+  <body>
+    <form action="login.php" method="get">
+      <div class="formLogin">
+        <h1>Login</h1>
+        <div class="textBox">
+          <div class="details">
+            <p>Username</p>
+          </div>
+          <input
+            type="text"
+            name="user"
+            id="user"
+            placeholder="Masukkan Username"
+            required
+          />
+        </div>
+        <div class="textBox">
+          <div class="details">
+            <p>Password</p>
+          </div>
+          <input
+            type="password"
+            name="pass"
+            id="pass"
+            placeholder="Masukkan Password"
+            required
+          />
+        </div>
+        <input type="submit" name="login" id="login" value="Login" />
+      </div>
+    </form>
+  </body>
+</html>

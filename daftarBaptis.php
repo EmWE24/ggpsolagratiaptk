@@ -3,6 +3,8 @@
   
   if (isset($_POST['daftar'])){
     $nama = $_POST['nama'];
+    $tanggal_daftar = date('Y-m-d');
+    $tanggal_dibaptis = date('Y-m-d', strtotime("+3 month"));
     $tempat_lahir = $_POST['tempatL'];
     $tanggal_lahir = $_POST['tanggalL'];
     $no_WA = $_POST['noWA'];
@@ -12,13 +14,17 @@
     $asal_gereja = $_POST['gereja'];
     $izin = $_POST['izin'];
 
-    $queryTambah = mysqli_query($conn, "INSERT INTO tbl_daftarbaptis(nama,tempat_lahir,tanggal_lahir,no_wa,alamat,nama_ayah,nama_ibu,asal_gereja,diizinkan) VALUES ('$nama','$tempat_lahir','$tanggal_lahir','$no_WA','$alamat','$nama_ayah','$nama_ibu','$asal_gereja','$izin')");
+    $queryNomor = mysqli_query($conn, "SELECT max(nomor) as nomor FROM tbl_daftarbaptis");
+    $nomorArray = mysqli_fetch_array($queryNomor);
+    $nomor = substr("0000", strlen((int)$nomorArray['nomor']+1)).(int)$nomorArray['nomor']+1;
+
+    $queryTambah = mysqli_query($conn, "INSERT INTO tbl_daftarbaptis(nomor,tgl_daftar,tgl_dibaptis,nama,tempat_lahir,tgl_lahir,no_wa,alamat,nama_ayah,nama_ibu,asal_gereja,diizinkan) VALUES ('$nomor','$tanggal_daftar','$tanggal_dibaptis','$nama','$tempat_lahir','$tanggal_lahir','$no_WA','$alamat','$nama_ayah','$nama_ibu','$asal_gereja','$izin')");
     
     if (mysqli_affected_rows($conn) > 0) {
       echo "
-            <script>
-              alert('data berhasil ditambahkan!');
-            </script>
+          <script>
+            alert('Terima kasih telah mendaftar untuk baptisan di GGP Sola Gratia. Kami sangat bersemangat untuk mendukung langkah iman Anda. Admin kami akan segera menghubungi Anda untuk memberikan informasi lebih lanjut mengenai persiapan dan jadwal baptisan. Jika ada pertanyaan, jangan ragu untuk menghubungi kami. Tuhan memberkati !');
+          </script>
         ";
     } else {
       echo "
@@ -88,20 +94,22 @@
     <!-- Header start -->
     <div class="header">
       <div class="content">
-        <p>Daftar untuk diBaptis</p>
+        <h1>Daftar untuk diBaptis</h1>
+        <p>Isi formulir ini untuk menyatakan kesediaan Anda untuk dibaptis dan menjadi bagian dari komunitas rohani kami. 
+          Bersiaplah untuk memulai perjalanan iman yang baru bersama kami di GGP Sola Gratia !</p>
       </div>
     </div>
     <!-- Header end -->
 
-    <!-- Form Daftar Jemaat start -->
-    <form method="post">
+    <!-- Form Daftar Baptis start -->
+    <form method="post" autocomplete="off">
       <div class="formDaftar">
         <h3>Form Pendaftaran</h3>
         <div class="form">
           <div class="textBox">
             <div class="details">
               <p>Nama</p>
-              <span>Wajib diisi</span>
+              <span>*</span>
             </div>
             <input
               type="text"
@@ -114,7 +122,7 @@
             <div class="textBox">
               <div class="details">
                 <p>Tempat Lahir</p>
-                <span>Wajib diisi</span>
+                <span>*</span>
               </div>
               <input
                 type="text"
@@ -126,7 +134,7 @@
             <div class="textBox">
               <div class="details">
                 <p>Tanggal Lahir</p>
-                <span>Wajib diisi</span>
+                <span>*</span>
               </div>
               <input
                 type="date"
@@ -140,7 +148,7 @@
             <div class="textBox">
               <div class="details">
                 <p>Nomor Whatsapp</p>
-                <span>Wajib diisi</span>
+                <span>*</span>
               </div>
               <input
                 type="text"
@@ -152,7 +160,7 @@
             <div class="rdbBox">
               <div class="details">
                 <p>Gereja</p>
-                <span>Wajib diisi</span>
+                <span>*</span>
               </div>
               <div class="rdb-container">
                 <div class="rdb">
@@ -181,7 +189,7 @@
           <div class="textAreaBox">
             <div class="details">
               <p>Alamat</p>
-              <span>Wajib diisi</span>
+              <span>*</span>
             </div>
             <textarea
               name="alamat"
@@ -193,7 +201,7 @@
           <div class="textBox">
             <div class="details">
               <p>Nama Ayah</p>
-              <span>Wajib diisi</span>
+              <span>*</span>
             </div>
             <input
               type="text"
@@ -205,7 +213,7 @@
           <div class="textBox">
             <div class="details">
               <p>nama ibu</p>
-              <span>Wajib diisi</span>
+              <span>*</span>
             </div>
             <input
               type="text"
@@ -241,7 +249,7 @@
         </div>
       </div>
     </form>
-    <!-- Form Daftar Jemaat end -->
+    <!-- Form Daftar Baptis end -->
 
     <!-- Footer start -->
     <section class="footer" id="footer">
@@ -253,38 +261,43 @@
           <div class="info">
             <div class="daftar">
               <p>DAFTAR</p>
-              <a href="">Jemaat</a>
-              <a href="">Baptis</a>
+              <a href="daftarJemaat.php">Jemaat</a>
+              <a href="daftarBaptis.php">Baptis</a>
             </div>
             <div class="media">
               <p>MEDIA</p>
-              <a href="">FaceBook</a>
-              <a href="">Instagram</a>
-              <a href="">YouTube</a>
-              <a href="">TikTok</a>
+              <a href="https://www.facebook.com/Heros.Demokrasi.Dakhi77">FaceBook</a>
+              <a href="https://www.instagram.com/ggpsolagratiaptk/">Instagram</a>
+              <a href="http://www.youtube.com/@Pdt.Herosdemokrasidachi6773">YouTube</a>
+              <a href="https://www.tiktok.com/@ggpsolagratiaptk">TikTok</a>
             </div>
             <div class="ibadah">
               <p>IBADAH</p>
-              <a href="">Jadwal</a>
-              <a href="">Renungan</a>
+              <a href="#jadwal">Jadwal</a>
+              <a href="#renungan">Renungan</a>
             </div>
           </div>
         </div>
         <div class="hubungi">
-          <div class="rekening">
+          <!-- <div class="rekening">
             <p>Rekening Persembahan :</p>
             <h2>Nama<br /><span>BCA 0821892893</span></h2>
             <h2>Nama<br /><span>BCA 0821892893</span></h2>
-          </div>
+          </div> -->
           <div class="Kontak">
             <p>Hubungi Kami :</p>
-            <h2>Nama<br /><span>08218928933234</span></h2>
-            <h2>Nama<br /><span>08218928934234</span></h2>
+            <h2>Pdt. Heros Demokrasi Dakhi S.th<br /><span>08125705444</span></h2>
+            <h2>pdm.Frin Meltin Harefa S.th<br /><span>081257040031</span></h2>
+          </div>
+          <div class="Kontak">
+            <p></p>
+            <h2>Sisilia<br /><span>089660530804</span></h2>
+            <h2>Jimmy<br /><span>0895387523172</span></h2>
           </div>
         </div>
       </div>
       <div class="copyright">
-        <p>Copyright@</p>
+        <p>Copyright@ggpsolagratiaptk</p>
       </div>
     </section>
     <!-- Footer end -->

@@ -20,9 +20,9 @@
     
     if (mysqli_affected_rows($conn) > 0) {
       echo "
-            <script>
-              alert('data berhasil ditambahkan!');
-            </script>
+          <script>
+            alert('Terima kasih telah mendaftar sebagai jemaat GGP Sola Gratia. Admin kami akan segera menghubungi Anda untuk memberikan informasi lebih lanjut. Jika ada pertanyaan, jangan ragu untuk menghubungi kami. Tuhan memberkati !');
+          </script>
         ";
     } else {
       echo "
@@ -92,20 +92,24 @@
     <!-- Header start -->
     <div class="header">
       <div class="content">
-        <p>Daftar Menjadi Jemaat</p>
+        <h1>Daftar Menjadi Jemaat</h1>
+        <p>Bergabunglah dengan komunitas kami di GGP Sola Gratia. 
+          Isi formulir pendaftaran ini untuk menjadi bagian dari keluarga besar kami 
+          dan ikut serta dalam berbagai kegiatan rohani yang membangun. 
+          Selamat datang di keluarga GGP Sola Gratia!</p>
       </div>
     </div>
     <!-- Header end -->
 
     <!-- Form Daftar Jemaat start -->
-    <form method="post">
+    <form method="post" autocomplete="off">
       <div class="formDaftar">
         <h3>Form Pendaftaran</h3>
         <div class="form">
           <div class="textBox">
             <div class="details">
               <p>Nama</p>
-              <span>Wajib diisi</span>
+              <span>*</span>
             </div>
             <input type="text" name="nama" placeholder="Masukkan nama" required />
           </div>
@@ -113,14 +117,14 @@
             <div class="textBox">
               <div class="details">
                 <p>Tempat Lahir</p>
-                <span>Wajib diisi</span>
+                <span>*</span>
               </div>
               <input type="text" name="tempatL" placeholder="Masukkan tempat lahir" required />
             </div>
             <div class="textBox">
               <div class="details">
                 <p>Tanggal Lahir</p>
-                <span>Wajib diisi</span>
+                <span>*</span>
               </div>
               <input
                 type="date"
@@ -134,14 +138,14 @@
           <div class="textBox">
             <div class="details">
               <p>Nama Ayah</p>
-              <span>Wajib diisi</span>
+              <span>*</span>
             </div>
             <input type="text" name="namaAyah" placeholder="Masukkan nama ayah" required />
           </div>
           <div class="textBox">
             <div class="details">
               <p>nama ibu</p>
-              <span>Wajib diisi</span>
+              <span>*</span>
             </div>
             <input type="text" name="namaIbu" placeholder="Masukkan nama ibu" required />
           </div>
@@ -149,7 +153,7 @@
             <div class="rdbBox">
               <div class="details">
                 <p>Jenis Kelamin</p>
-                <span>Wajib diisi</span>
+                <span>*</span>
               </div>
               <div class="rdb-container">
                 <div class="rdb">
@@ -177,7 +181,7 @@
             <div class="rdbBox">
               <div class="details">
                 <p>Telah diBaptis</p>
-                <span>Wajib diisi</span>
+                <span>*</span>
               </div>
               <div class="rdb-container">
                 <div class="rdb">
@@ -194,7 +198,7 @@
           <div class="textAreaBox">
             <div class="details">
               <p>Alamat</p>
-              <span>Wajib diisi</span>
+              <span>*</span>
             </div>
             <textarea
               name="alamat"
@@ -206,7 +210,7 @@
           <div class="textBox">
             <div class="details">
               <p>Nomor Whatsapp</p>
-              <span>Wajib diisi</span>
+              <span>*</span>
             </div>
             <input
               type="text"
@@ -233,38 +237,43 @@
           <div class="info">
             <div class="daftar">
               <p>DAFTAR</p>
-              <a href="">Jemaat</a>
-              <a href="">Baptis</a>
+              <a href="daftarJemaat.php">Jemaat</a>
+              <a href="daftarBaptis.php">Baptis</a>
             </div>
             <div class="media">
               <p>MEDIA</p>
-              <a href="">FaceBook</a>
-              <a href="">Instagram</a>
-              <a href="">YouTube</a>
-              <a href="">TikTok</a>
+              <a href="https://www.facebook.com/Heros.Demokrasi.Dakhi77">FaceBook</a>
+              <a href="https://www.instagram.com/ggpsolagratiaptk/">Instagram</a>
+              <a href="http://www.youtube.com/@Pdt.Herosdemokrasidachi6773">YouTube</a>
+              <a href="https://www.tiktok.com/@ggpsolagratiaptk">TikTok</a>
             </div>
             <div class="ibadah">
               <p>IBADAH</p>
-              <a href="">Jadwal</a>
-              <a href="">Renungan</a>
+              <a href="#jadwal">Jadwal</a>
+              <a href="#renungan">Renungan</a>
             </div>
           </div>
         </div>
         <div class="hubungi">
-          <div class="rekening">
+          <!-- <div class="rekening">
             <p>Rekening Persembahan :</p>
             <h2>Nama<br /><span>BCA 0821892893</span></h2>
             <h2>Nama<br /><span>BCA 0821892893</span></h2>
-          </div>
+          </div> -->
           <div class="Kontak">
             <p>Hubungi Kami :</p>
-            <h2>Nama<br /><span>08218928933234</span></h2>
-            <h2>Nama<br /><span>08218928934234</span></h2>
+            <h2>Pdt. Heros Demokrasi Dakhi S.th<br /><span>08125705444</span></h2>
+            <h2>pdm.Frin Meltin Harefa S.th<br /><span>081257040031</span></h2>
+          </div>
+          <div class="Kontak">
+            <p></p>
+            <h2>Sisilia<br /><span>089660530804</span></h2>
+            <h2>Jimmy<br /><span>0895387523172</span></h2>
           </div>
         </div>
       </div>
       <div class="copyright">
-        <p>Copyright@</p>
+        <p>Copyright@ggpsolagratiaptk</p>
       </div>
     </section>
     <!-- Footer end -->

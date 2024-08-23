@@ -1,0 +1,80 @@
+:root {
+  --light: #ffffff;
+  --dark: #000000;
+  --dark2: #111111;
+  --primary: #ff2e2e;
+  --secondary: #ffe867;
+  --light2: #aaaaaa;
+  --bg: #ebebeb;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  text-decoration: none;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  color: var(--dark);
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image: url(img/bgLogin.jpg);
+  background-size: cover;
+}
+body::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0.568);
+  z-index: -1;
+}
+
+.formLogin {
+  height: fit-content;
+  width: fit-content;
+  background-color: var(--dark2);
+  padding: 2rem;
+  border-radius: 20px;
+  border: 5px solid white;
+}
+
+.formLogin h1 {
+  text-align: center;
+  color: var(--secondary);
+  margin-bottom: 1.5rem;
+}
+
+.formLogin p {
+  color: white;
+  font-size: 12px;
+  margin-bottom: 0.2rem;
+}
+
+.formLogin .textBox {
+  margin-bottom: 1rem;
+}
+
+.formLogin .textBox input {
+  height: 30px;
+  width: 250px;
+  padding: 1rem;
+  border-radius: 5px;
+}
+
+.formLogin #login {
+  margin-top: 1rem;
+  width: 100%;
+  height: 40px;
+  background-color: var(--secondary);
+  color: black;
+  border-radius: 5px;
+  cursor: pointer;
+}

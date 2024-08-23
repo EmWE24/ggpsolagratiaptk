@@ -32,7 +32,7 @@
       </div>
       <div class="nav-navbar">
         <ul>
-          <li><a href="#home" class="nav home">Utama</a></li>
+          <li><a href="#home" class="nav home select">Utama</a></li>
           <li><a href="#about" class="nav about">Tentang</a></li>
           <li><a href="#profile" class="nav profile">Profil</a></li>
           <li><a href="#renungan" class="nav renungan">Renungan</a></li>
@@ -83,35 +83,22 @@
 
     <!-- About start -->
     <section id="about">
-      <div class="about-container">
+      <div class="about-container" onclick="document.location.href = 'about.html'">
         <h1>Tentang <span>Kami</span></h1>
         <p>
-          <span>Lorem ipsum</span> dolor sit amet consectetur, adipisicing elit.
-          Quibusdam, est architecto. Sapiente omnis rerum odio officia laborum
-          unde eum harum laboriosam voluptatibus praesentium culpa quidem,
-          mollitia aut. Perspiciatis, adipisci tenetur, nesciunt eligendi
-          laboriosam vero suscipit dolore rem cumque repudiandae obcaecati
-          ducimus ab corrupti qui rerum fuga fugit voluptas assumenda. Quam odit
-          ut corporis vero ipsum iste dolor nulla reprehenderit. Temporibus
-          velit esse ducimus sequi deleniti asperiores reiciendis veniam
-          repellendus exercitationem voluptatibus, commodi fugiat iure incidunt
-          ex voluptates dolore, maiores amet natus nemo quam necessitatibus ut.
-          Tempora magni praesentium sit veritatis. Quo recusandae voluptatibus
-          esse illum sit. Reprehenderit sint tenetur necessitatibus?
+          <span>GGP Sola Gratia</span> mengambil kata "Sola Gratia" yang berarti "hanya oleh anugerah." Nama ini mencerminkan 
+          keyakinan jemaat bahwa keberhasilan dan ketahanan gereja mereka semata-mata adalah hasil dari anugerah Tuhan, 
+          bukan usaha manusia. Prinsip ini ditekankan dalam 2 Tesalonika 2:16, yang menyatakan bahwa Yesus Kristus dan 
+          Allah Bapa memberikan kasih karunia, penghiburan abadi, dan pengharapan baik kepada umat-Nya.
         </p>
         <div class="sosmed">
           <li>
-            <a href="www.youtube.com"
-              ><i data-feather="youtube" id="youtube-about"></i
-            ></a>
-          </li>
-          <li>
-            <a href="www.instagram.com"
+            <a href="https://www.instagram.com/ggpsolagratiaptk/"
               ><i data-feather="instagram" id="instagram-about"></i
             ></a>
           </li>
           <li>
-            <a href="www.tiktok.com"
+            <a href="https://www.tiktok.com/@ggpsolagratiaptk"
               ><i data-feather="music" id="music-about"></i
             ></a>
           </li>
@@ -128,20 +115,17 @@
         </div>
         <div class="profileBoxGembala-container">
         <?php 
-          $hasil1 = mysqli_query($conn, 'SELECT * FROM tbl_majelis WHERE majelis = "Ketua Majelis"');
+          $hasil1 = mysqli_query($conn, 'SELECT * FROM tbl_majelis WHERE majelis = "Ketua Majelis" or majelis = "Komisi Kaum Ibu"');
           while ($baris1 = mysqli_fetch_array($hasil1)) :
         ?>
           <div class="profileBoxGembala">
             <div class="photoProfileGembala">
-              <img src="img/profil.jpg" alt="Profile" />
+              <img src="img/profile/<?= $baris1['profile'] ?>" onerror = 'this.src = "img/profileNotFound.png"' />
             </div>
             <div class="contentProfileGembala">
               <div>
                 <h2><?= $baris1['majelis'] ?></h2>
                 <h3><?= $baris1['nama']?></h3>
-                <p>
-                  <?= $baris1['keterangan'] ?>
-                </p>
               </div>
               <div class="sosmed">
                 <p>Social media :</p>
@@ -169,12 +153,12 @@
         </div>
         <div class="profileBoxPengurus-container">
         <?php 
-          $hasil2 = mysqli_query($conn, 'SELECT * FROM tbl_majelis WHERE majelis != "Ketua Majelis"');
+          $hasil2 = mysqli_query($conn, 'SELECT * FROM tbl_majelis WHERE majelis != "Ketua Majelis" and majelis != "Komisi Kaum Ibu"');
           while ($baris2 = mysqli_fetch_array($hasil2)) :
         ?>
           <div class="profileBoxPengurus">
             <div class="photoProfilePengurus">
-              <img src="img/profil.jpg" alt="Profile" />
+              <img src="img/profile/<?= $baris2['profile'] ?>" onerror = 'this.src = "img/profileNotFound.png"' />
             </div>
             <div class="contentProfilePengurus">
               <h3><?= $baris2['majelis'] ?></h3>
@@ -196,9 +180,9 @@
       ?>
         <div class="content">
           <p id="ayat">
-            " <?= $baris3['ayat'] ?> "
+            " <?= $baris3['isi_ayat'] ?> "
           </p>
-          <p id="pasal"><?= $baris3['pasal'] ?></p>
+          <p id="pasal"><?= $baris3['injil'] ?> <?= $baris3['pasal'] ?> : <?= $baris3['ayat_from'] ?><?php echo ($baris3['ayat_to'] == 0) ? "" : "-".$baris3['ayat_to'].""; ?></p>
           <a href="renungan.php">Lihat Renungan</a>
         </div>
         <div class="renungan-background">
@@ -233,7 +217,7 @@
           ?>
           <div class="jadwal-online">
             <div id="poster-border">
-              <img src="img/<?= $baris4['poster'] ?>"/>
+              <img src="img/jadwal/<?= $baris4['poster'] ?>" onerror = 'this.src = "img/imageNotFound.png"'/>
             </div>
             <h2>Online</h2>
             <table>
@@ -247,7 +231,7 @@
           </div>
           <div class="jadwal-umum">
             <div id="poster-border">
-              <img src="img/<?= $baris5['poster'] ?>" />
+              <img src="img/jadwal/<?= $baris5['poster'] ?>" onerror = 'this.src = "img/imageNotFound.png"' />
             </div>
             <h2>Umum</h2>
             <table>
@@ -261,7 +245,7 @@
           </div>
           <div class="jadwal-katekisasi">
             <div id="poster-border">
-              <img src="img/<?= $baris6['poster'] ?>" />
+              <img src="img/jadwal/<?= $baris6['poster'] ?>" onerror = 'this.src = "img/imageNotFound.png"' />
             </div>
             <h2>Katekisasi</h2>
             <table>
@@ -271,28 +255,24 @@
                 <td><?= date_format($wkt6, 'H:i'); ?></td>
               </tr>
             </table>
-            <a href="<?= $baris6['link'] ?>"><i data-feather="info"></i>Lihat Selengkapnya</a>
+            <a href="katekisasi.php"><i data-feather="info"></i>Lihat Selengkapnya</a>
           </div>
         </div>
         <div id="pembatas">
           <p>
-          <?php
-            $bulan_angka = date('m');
-            $bulan_huruf = date('M');
-          ?>
-          Jadwal bulan <span><?= $bulan_huruf ?></span>
+          Jadwal bulan <span><?= date('M') ?></span>
           </p>
         </div>
         <div class="jadwal-seluruh">
           <?php
-            $hasil7 = mysqli_query($conn,'SELECT * FROM tbl_jadwal WHERE month(tanggal) = "'.$bulan_angka.'" AND tipe_jadwal = "umum" OR tipe_jadwal = "online" ORDER BY tanggal DESC');
+            $hasil7 = mysqli_query($conn,'SELECT * FROM tbl_jadwal WHERE month(tanggal) = "'.date('m').'" AND year(tanggal) = "'.date('Y').'" AND (tipe_jadwal = "umum" OR tipe_jadwal = "online") ORDER BY tanggal DESC');
             while($baris7 = mysqli_fetch_array($hasil7)) :
             $tgl7 = date_create($baris7['tanggal']);
             $wkt7 = date_create($baris7['waktu']);
           ?>
           <div class="jadwal-box">
             <div class="poster">
-              <img src="img/<?= $baris7['poster'] ?>" />
+              <img src="img/jadwal/<?= $baris7['poster'] ?>" onerror = 'this.src = "img/imageNotFound.png"'/>
             </div>
             <div class="informasi">
               <div class="keterangan">
@@ -304,7 +284,6 @@
               </div>
               <div class="extra">
                 <?php
-                  echo '<p>P. Kudus</p>';
                   if($baris7['tipe_jadwal'] == "umum") {
                     echo '
                     <a href="'.$baris7["link"].'"><i width="1rem" data-feather="map-pin"></i>Lokasi</a>';
@@ -332,38 +311,43 @@
           <div class="info">
             <div class="daftar">
               <p>DAFTAR</p>
-              <a href="">Jemaat</a>
-              <a href="">Baptis</a>
+              <a href="daftarJemaat.php">Jemaat</a>
+              <a href="daftarBaptis.php">Baptis</a>
             </div>
             <div class="media">
               <p>MEDIA</p>
-              <a href="">FaceBook</a>
-              <a href="">Instagram</a>
-              <a href="">YouTube</a>
-              <a href="">TikTok</a>
+              <a href="https://www.facebook.com/Heros.Demokrasi.Dakhi77">FaceBook</a>
+              <a href="https://www.instagram.com/ggpsolagratiaptk/">Instagram</a>
+              <a href="http://www.youtube.com/@Pdt.Herosdemokrasidachi6773">YouTube</a>
+              <a href="https://www.tiktok.com/@ggpsolagratiaptk">TikTok</a>
             </div>
             <div class="ibadah">
               <p>IBADAH</p>
-              <a href="">Jadwal</a>
-              <a href="">Renungan</a>
+              <a href="#jadwal">Jadwal</a>
+              <a href="#renungan">Renungan</a>
             </div>
           </div>
         </div>
         <div class="hubungi">
-          <div class="rekening">
+          <!-- <div class="rekening">
             <p>Rekening Persembahan :</p>
             <h2>Nama<br /><span>BCA 0821892893</span></h2>
             <h2>Nama<br /><span>BCA 0821892893</span></h2>
-          </div>
+          </div> -->
           <div class="Kontak">
             <p>Hubungi Kami :</p>
-            <h2>Nama<br /><span>08218928933234</span></h2>
-            <h2>Nama<br /><span>08218928934234</span></h2>
+            <h2>Pdt. Heros Demokrasi Dakhi S.th<br /><span>08125705444</span></h2>
+            <h2>pdm.Frin Meltin Harefa S.th<br /><span>081257040031</span></h2>
+          </div>
+          <div class="Kontak">
+            <p></p>
+            <h2>Sisilia<br /><span>089660530804</span></h2>
+            <h2>Jimmy<br /><span>0895387523172</span></h2>
           </div>
         </div>
       </div>
       <div class="copyright">
-        <p>Copyright@</p>
+        <p>Copyright@ggpsolagratiaptk</p>
       </div>
     </section>
     <!-- Footer end -->

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Laporan</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,200;0,500;0,600;0,900;1,200;1,500;1,600;1,900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- My CSS -->
+    <link rel="stylesheet" href="styleForm.css" />
+    <link rel="stylesheet" href="styleLaporan.css" />
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+  </head>
+  <body>
+    <form method="get" action="laporanPreview.php" enctype="multipart/form-data">
+      <div class="formDaftar">
+        <h1>Laporan</h1>
+        <div class="form">
+          <div class="cboBox">
+            <div class="details">
+              <p>Data</p>
+              <span>Wajib dipilih</span>
+            </div>
+            <select name="data" id="data">
+              <option value="tbl_jemaat">Jemaat</option>
+              <option value="tbl_daftarbaptis">Baptis</option>
+            </select>
+          </div>
+          <div class="two-column">
+            <div class="textBox">
+              <div class="details">
+                <p>Tanggal Awal</p>
+                <span>Wajib diisi</span>
+              </div>
+              <input
+                type="date"
+                name="awal"
+                placeholder="Masukkan Tanggal Awal"
+                required
+              />
+            </div>
+            <div class="textBox">
+              <div class="details">
+                <p>Tanggal Akhir</p>
+                <span>Wajib diisi</span>
+              </div>
+              <input
+                type="date"
+                name="akhir"
+                placeholder="Masukkan Tanggal Akhir"
+              />
+            </div>
+          </div>
+        <div class="button-container">
+          <input type="submit" name="lihat" id="lihat" value="Lihat" />
+        </div>
+      </div>
+    </form>
+    <!-- Icons JS -->
+    <script>
+      feather.replace();
+    </script>
+
+    <!-- My JS -->
+    <script src="js/script2.js"></script>
+  </body>
+</html>

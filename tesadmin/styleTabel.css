@@ -1,0 +1,168 @@
+:root {
+  --light: #ffffff;
+  --dark: #000000;
+  --dark2: #111111;
+  --primary: #ff2e2e;
+  --secondary: #ffe867;
+  --light2: #aaaaaa;
+}
+
+* {
+  outline: none;
+  border: none;
+  text-decoration: none;
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  background-color: var(--bg);
+  color: black;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Data Baptis */
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  border: 2px solid #1d1d1d;
+}
+
+tr,
+td,
+th {
+  padding: 5px;
+}
+
+th {
+  height: 3rem;
+  border: 1px solid #000000;
+  background-color: #1d1d1d;
+  color: white;
+  font-size: 11px;
+}
+
+td {
+  font-size: 11px;
+  height: 4rem;
+  border: 1px solid var(--light2);
+}
+
+td div {
+  height: 6rem;
+  scrollbar-width: thin;
+  overflow-y: scroll;
+}
+
+#aksi {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  gap: 0.3rem;
+}
+
+table #aksi a {
+  color: white;
+  text-align: center;
+  justify-content: center;
+  padding: 0.3rem 0.6rem;
+}
+
+.delete-btn {
+  flex: 1;
+  border-radius: 5px;
+  border: 1px solid #ff3e38;
+  background-color: #d4332d;
+  transition: 0.2s;
+}
+
+.delete-btn:hover {
+  background-color: #ff0800;
+  transition: 0.2s;
+}
+
+.edit-btn {
+  flex: 1;
+  border-radius: 5px;
+  border: 1px solid #ffd037;
+  background-color: #d4ad2d;
+  transition: 0.2s;
+}
+
+.edit-btn:hover {
+  background-color: #ffc400;
+  transition: 0.2s;
+}
+
+.cetak-btn {
+  flex: 1;
+  border-radius: 5px;
+  border: 1px solid #7e7e7e;
+  background-color: #474747;
+  transition: 0.2s;
+}
+
+.cetak-btn:hover {
+  background-color: #000000;
+  transition: 0.2s;
+}
+
+.nav {
+  height: 35px;
+  margin-bottom: 1rem;
+  align-items: center;
+}
+
+.nav a {
+  display: flex;
+  color: white;
+  font-size: 15px;
+  border-radius: 5px;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+}
+
+.add-btn {
+  border: 1px solid #1dff1d;
+  background-color: #24b824;
+  transition: 0.2s;
+}
+
+.add-btn:hover {
+  border: 1px solid #1dff1d;
+  background-color: #00d800;
+  transition: 0.2s;
+}
+
+/* Media Query */
+/* Laptop */
+@media (max-width: 1440px) {
+  html {
+    font-size: 80%;
+  }
+}
+
+/* Ipad */
+@media (max-width: 768px) {
+  html {
+    font-size: 70%;
+  }
+
+  table th {
+    font-size: 9px;
+  }
+
+  table td {
+    font-size: 8.5px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 425px) {
+  html {
+    font-size: 60%;
+  }
+}
